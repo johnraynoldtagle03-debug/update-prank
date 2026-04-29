@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Update</title>
+  <style>
+    body {
+      background-color: #0c1a2b;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 20%;
+    }
+    .loader {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #3498db;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      margin: 20px auto;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Installing Updates...</h1>
+  <p id="percent">0% complete</p>
+  <div class="loader"></div>
+
+  <script>
+    let percent = 0;
+    setInterval(() => {
+      if (percent < 99) {
+        percent++;
+        document.getElementById("percent").innerText = percent + "% complete";
+      }
+    }, 200);
+  </script>
+</body>
+</html>
